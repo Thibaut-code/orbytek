@@ -100,7 +100,7 @@ function univers(){
   let q=[
   ['Harry Potter','Quel nombre entier figure sur le quai du Poudlard Express, avant la fraction ?',['7','8','9','10'],'9'],
   ['Pokémon','Combien de Pokémon comptait le Pokédex de première génération, Mew compris ?',['150','151','152','251'],'151'],
-  ['Retour vers le futur','À combien de miles par heure la DeLorean voyage-t-elle dans le temps ?',['66','77','88','99'],'88'],
+  ['Retour vers le futur','À combien de miles par heure la DeLorean voyage-t-elle dans le temps  ?',['66','77','88','99'],'88'],
   ['Jeux vidéo & informatique','Combien de valeurs distinctes peut représenter un octet ?',['8','128','255','256'],'256']
   ];
   wrap(head(1,'Les archives des univers','Quatre fichiers ont été chiffrés à l’aide de références que seul un véritable geek saura reconnaître. Renseigne les quatre valeurs.')+'<div class="quiz-grid">'+q.map((x,i)=>'<div class="quiz-card"><div class="quiz-type">'+x[0]+'</div><label for="q'+i+'">'+x[1]+'</label><select id="q'+i+'"><option value="">Choisir une valeur</option>'+x[2].map(a=>'<option>'+a+'</option>').join('')+'</select></div>').join('')+'</div>'+controls());
