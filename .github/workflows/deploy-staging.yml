@@ -29,6 +29,11 @@ jobs:
           GH_TOKEN: ${{ secrets.STAGING_DEPLOY_TOKEN }}
         run: |
           set -euo pipefail
+          echo "Verification du token GitHub"
+          gh api user --jq '.login'
+
+          echo "Verification du repository cible"
+          gh api repos/Thibaut-code/orbytek-staging --jq '.permissions'
           test -n "$GH_TOKEN"
 
           git config --global user.name "github-actions[bot]"
@@ -59,5 +64,5 @@ jobs:
 
           if ! git diff --cached --quiet; then
             git commit -m "Deploy staging from develop"
-            git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin main
+            git push origin main
           fi
